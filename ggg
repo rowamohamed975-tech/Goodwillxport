@@ -1,0 +1,1571 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Good Will - Internationally accredited export business specializing in processed meats, fish, cleaning products, and fresh produce">
+  <title id="pageTitle">Good Will</title>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8f9fa;
+      overflow-x: hidden;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      z-index: 1000;
+      padding: 16px 0;
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #10b981 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .logo-text h1 {
+      margin: 0;
+      font-size: 24px;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    .logo-text p {
+      margin: 0;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #334155;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: #10b981;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .lang-switch {
+      background: #1e3a8a;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    .lang-switch:hover {
+      background: #1e40af;
+    }
+
+    .contact-button {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.3s;
+    }
+
+    .contact-button:hover {
+      background: #059669;
+    }
+
+    /* Hero Section */
+    .hero {
+      margin-top: 80px;
+      height: 600px;
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.95) 0%, rgba(16, 185, 129, 0.85) 100%),
+                  url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231e3a8a" width="1200" height="600"/><path fill="%2310b981" opacity="0.1" d="M0 300L50 325L100 300L150 350L200 325L250 375L300 350L350 400L400 375L450 425L500 400L550 450L600 425L650 475L700 450L750 500L800 475L850 525L900 500L950 550L1000 525L1050 575L1100 550L1150 600L1200 575V600H0Z"/></svg>');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-content {
+      color: white;
+      max-width: 700px;
+    }
+
+    .hero-content h2 {
+      font-size: 56px;
+      margin: 0 0 20px 0;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .hero-content p {
+      font-size: 20px;
+      margin: 0 0 32px 0;
+      opacity: 0.95;
+      line-height: 1.6;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: #d4af37;
+      color: #1e3a8a;
+    }
+
+    .btn-primary:hover {
+      background: #f4cf5d;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* Section Styles */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-header h2 {
+      font-size: 42px;
+      color: #1e3a8a;
+      margin: 0 0 16px 0;
+      font-weight: 700;
+    }
+
+    .section-header p {
+      font-size: 18px;
+      color: #64748b;
+      margin: 0;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      padding: 0;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      overflow: hidden;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 250px;
+      overflow: hidden;
+      background: #f8f9fa;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-content {
+      padding: 24px;
+    }
+
+    .product-card h3 {
+      font-size: 22px;
+      color: #1e3a8a;
+      margin: 0 0 12px 0;
+    }
+
+    .product-card p {
+      color: #64748b;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Contact Form Section */
+    .contact-form-section {
+      background: white;
+    }
+
+    .contact-form-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      padding: 48px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: #1e3a8a;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #10b981;
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: #1e3a8a;
+      color: white;
+      border: none;
+      padding: 16px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 8px;
+    }
+
+    .submit-btn:hover {
+      background: #1e40af;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(30, 58, 138, 0.3);
+    }
+
+    .submit-btn:disabled {
+      background: #cbd5e1;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .form-message {
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .form-message.success {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .form-message.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Inquiries Dashboard */
+    .inquiries-dashboard {
+      background: white;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .dashboard-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, #1e3a8a 0%, #10b981 100%);
+      color: white;
+      padding: 24px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .inquiries-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow-x: auto;
+      display: block;
+    }
+
+    .inquiries-table thead {
+      background: #f8f9fa;
+    }
+
+    .inquiries-table th,
+    .inquiries-table td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .inquiries-table th {
+      font-weight: 600;
+      color: #1e3a8a;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .inquiries-table td {
+      color: #475569;
+      font-size: 15px;
+    }
+
+    .inquiries-table tbody tr:hover {
+      background: #f8f9fa;
+    }
+
+    .inquiry-id-cell {
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .inquiry-status {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .status-new {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .empty-inquiries {
+      text-align: center;
+      padding: 60px 20px;
+      color: #64748b;
+    }
+
+    .empty-inquiries-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+
+    .refresh-btn {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .refresh-btn:hover {
+      background: #059669;
+      transform: translateY(-2px);
+    }
+
+    /* About Section */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      font-size: 32px;
+      color: #1e3a8a;
+      margin: 0 0 24px 0;
+    }
+
+    .about-text p {
+      font-size: 17px;
+      color: #475569;
+      line-height: 1.8;
+      margin: 0 0 24px 0;
+    }
+
+    .certifications {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cert-badge {
+      background: #10b981;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .about-image {
+      background: linear-gradient(135deg, #1e3a8a 0%, #10b981 100%);
+      border-radius: 16px;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 120px;
+    }
+
+    /* Process Steps */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 32px;
+    }
+
+    .step {
+      text-align: center;
+      padding: 32px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .step-number {
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #10b981 100%);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0 auto 20px auto;
+    }
+
+    .step h3 {
+      font-size: 20px;
+      color: #1e3a8a;
+      margin: 0 0 12px 0;
+    }
+
+    .step p {
+      color: #64748b;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Footer */
+    footer {
+      background: #1e3a8a;
+      color: white;
+      padding: 60px 0 30px 0;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 48px;
+      margin-bottom: 40px;
+    }
+
+    .footer-section h3 {
+      font-size: 20px;
+      margin: 0 0 20px 0;
+      color: #d4af37;
+    }
+
+    .footer-section p,
+    .footer-section a {
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.8;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .footer-section a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 30px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* RTL Support */
+    [dir="rtl"] {
+      direction: rtl;
+    }
+
+    [dir="rtl"] .nav-links,
+    [dir="rtl"] .hero-buttons,
+    [dir="rtl"] .logo {
+      flex-direction: row-reverse;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-content h2 {
+        font-size: 36px;
+      }
+
+      .hero-content p {
+        font-size: 16px;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header h2 {
+        font-size: 32px;
+      }
+
+      .contact-form-container {
+        padding: 32px 24px;
+      }
+
+      .inquiries-table {
+        font-size: 13px;
+      }
+
+      .inquiries-table th,
+      .inquiries-table td {
+        padding: 12px 8px;
+      }
+    }
+
+    .loading-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 3000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="loading-overlay" id="loadingOverlay">
+   <div class="loading-spinner"></div>
+  </div>
+  <nav>
+   <div class="container">
+    <div class="nav-content">
+     <div class="logo">
+      <div class="logo-icon">
+       🌍
+      </div>
+      <div class="logo-text">
+       <h1 id="companyName">Good Will</h1>
+       <p id="companyTagline">Your Global Export Partner</p>
+      </div>
+     </div>
+     <div class="nav-links"><a onclick="scrollToSection('home')" id="navHome">Home</a> <a onclick="scrollToSection('products')" id="navProducts">Products</a> <a onclick="scrollToSection('about')" id="navAbout">About Us</a> <a onclick="scrollToSection('process')" id="navProcess">Process</a> <a onclick="scrollToSection('contact')" id="navContact">Contact Us</a> <a onclick="scrollToSection('inquiries')" id="navInquiries">Admin</a>
+     </div>
+     <div class="nav-actions"><button class="contact-button" onclick="scrollToSection('contact')" id="contactNavButton"> <span>📧 </span> <span id="contactButtonText">Contact Us</span> </button> <button class="lang-switch" onclick="toggleLanguage()" id="langButton">العربية</button>
+     </div>
+    </div>
+   </div>
+  </nav>
+  <section class="hero" id="home">
+   <div class="container">
+    <div class="hero-content">
+     <h2 id="heroTitle">Excellence in Global Export</h2>
+     <p id="heroDescription">Internationally accredited export business delivering premium quality processed meats, fish, cleaning products, and fresh produce worldwide.</p>
+     <div class="hero-buttons"><a class="btn btn-primary" onclick="scrollToSection('contact')" id="heroCtaPrimary">Contact Us</a> <a class="btn btn-secondary" onclick="scrollToSection('about')" id="heroCtaSecondary">Learn More</a>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section id="products">
+   <div class="container">
+    <div class="section-header">
+     <h2 id="productsTitle">Our Export Products</h2>
+     <p id="productsSubtitle">Premium quality products delivered globally with full compliance and certification</p>
+    </div>
+    <div class="products-grid">
+     <div class="product-card">
+      <div class="product-image"><img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=600&amp;h=500&amp;fit=crop" alt="Processed &amp; Frozen Meats" onerror="this.style.display='none'; this.alt='Image unavailable';">
+      </div>
+      <div class="product-content">
+       <h3 id="product1Title">Processed &amp; Frozen Meats</h3>
+       <p id="product1Desc">High-quality processed and frozen meat products meeting international food safety standards.</p>
+      </div>
+     </div>
+     <div class="product-card">
+      <div class="product-image"><img src="https://images.unsplash.com/photo-1535140728325-a4d3707eee61?w=600&amp;h=500&amp;fit=crop" alt="Fresh &amp; Frozen Fish" onerror="this.style.display='none'; this.alt='Image unavailable';">
+      </div>
+      <div class="product-content">
+       <h3 id="product2Title">Fresh &amp; Frozen Fish</h3>
+       <p id="product2Desc">Premium seafood products sourced sustainably and processed with cutting-edge technology.</p>
+      </div>
+     </div>
+     <div class="product-card">
+      <div class="product-image"><img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=600&amp;h=500&amp;fit=crop" alt="Industrial Cleaning Products" onerror="this.style.display='none'; this.alt='Image unavailable';">
+      </div>
+      <div class="product-content">
+       <h3 id="product3Title">Industrial Cleaning Products</h3>
+       <p id="product3Desc">Professional-grade cleaning solutions for industrial and commercial applications.</p>
+      </div>
+     </div>
+     <div class="product-card">
+      <div class="product-image"><img src="https://images.unsplash.com/photo-1610348725531-843dff563e2c?w=600&amp;h=500&amp;fit=crop" alt="Fresh Fruits &amp; Vegetables" onerror="this.style.display='none'; this.alt='Image unavailable';">
+      </div>
+      <div class="product-content">
+       <h3 id="product4Title">Fresh Fruits &amp; Vegetables</h3>
+       <p id="product4Desc">Farm-fresh produce carefully selected and packed for optimal quality during transit.</p>
+      </div>
+     </div>
+     <div class="product-card">
+      <div class="product-image"><img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&amp;h=500&amp;fit=crop" alt="Premium Olive Oil" onerror="this.style.display='none'; this.alt='Image unavailable';">
+      </div>
+      <div class="product-content">
+       <h3 id="product5Title">Premium Olive Oil</h3>
+       <p id="product5Desc">Extra virgin olive oil from the finest Mediterranean groves, cold-pressed for superior quality and flavor.</p>
+      </div>
+     </div>
+     <div class="product-card">
+      <div class="product-image"><img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&amp;h=500&amp;fit=crop" alt="Urea Fertilizer N46%" onerror="this.style.display='none'; this.alt='Image unavailable';">
+      </div>
+      <div class="product-content">
+       <h3 id="product6Title">Urea Fertilizer N46%</h3>
+       <p id="product6Desc">High-purity urea fertilizer with 46% nitrogen content, ideal for agricultural applications and crop nutrition.</p>
+      </div>
+     </div>
+     <div class="product-card">
+      <div class="product-image"><img src="https://www.tastingtable.com/img/gallery/why-theres-no-such-thing-as-an-unprocessed-canned-food/l-intro-1750862064.jpg" alt="Canned Products" onerror="this.style.display='none'; this.alt='Image unavailable';">
+      </div>
+      <div class="product-content">
+       <h3 id="product7Title">Canned Products</h3>
+       <p id="product7Desc">Premium canned vegetables, fruits, and preserves. Long shelf-life products perfect for international distribution.</p>
+      </div>
+     </div>
+     <div class="product-card">
+      <div class="product-image"><img src="https://images.unsplash.com/photo-1593618998160-e34014e67546?w=600&amp;h=500&amp;fit=crop" alt="Professional Knives" onerror="this.style.display='none'; this.alt='Image unavailable';">
+      </div>
+      <div class="product-content">
+       <h3 id="product8Title">Professional Knives</h3>
+       <p id="product8Desc">High-quality professional kitchen and industrial knives. Durable stainless steel construction for commercial use.</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section id="about" style="background: white;">
+   <div class="container">
+    <div class="about-content">
+     <div class="about-text">
+      <h3 id="aboutTitle">About Good Will</h3>
+      <p id="aboutText1">Founded by Mohamed Elsmak and Mahmoud Samy, Good Will is an internationally accredited export business committed to delivering excellence in global trade. We specialize in exporting premium quality products to markets worldwide.</p>
+      <p id="aboutText2">Our mission is to bridge global markets with reliable, high-quality products while maintaining the highest standards of compliance, sustainability, and customer service.</p>
+      <div class="certifications"><span class="cert-badge" id="cert1">ISO Certified</span> <span class="cert-badge" id="cert2">Export Licensed</span> <span class="cert-badge" id="cert3">Quality Assured</span>
+      </div>
+     </div>
+     <div class="about-image">
+      🏆
+     </div>
+    </div>
+   </div>
+  </section>
+  <section id="process">
+   <div class="container">
+    <div class="section-header">
+     <h2 id="processTitle">Our Export Process</h2>
+     <p id="processSubtitle">Seamless supply chain management from source to delivery</p>
+    </div>
+    <div class="process-steps">
+     <div class="step">
+      <div class="step-number">
+       1
+      </div>
+      <h3 id="step1Title">Source</h3>
+      <p id="step1Desc">Carefully select premium suppliers and verify quality standards.</p>
+     </div>
+     <div class="step">
+      <div class="step-number">
+       2
+      </div>
+      <h3 id="step2Title">Process</h3>
+      <p id="step2Desc">Advanced processing and packaging with strict quality control.</p>
+     </div>
+     <div class="step">
+      <div class="step-number">
+       3
+      </div>
+      <h3 id="step3Title">Certify</h3>
+      <p id="step3Desc">Complete documentation and international compliance verification.</p>
+     </div>
+     <div class="step">
+      <div class="step-number">
+       4
+      </div>
+      <h3 id="step4Title">Ship</h3>
+      <p id="step4Desc">Efficient logistics and on-time delivery to global destinations.</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Contact Form Section -->
+  <section id="contact" class="contact-form-section">
+   <div class="container">
+    <div class="section-header">
+     <h2 id="contactTitle">Contact Us</h2>
+     <p id="contactSubtitle">Send us your inquiry and we'll get back to you shortly</p>
+    </div>
+    <div class="contact-form-container">
+     <div id="contactFormMessage" class="form-message" style="display: none;"></div>
+     <form id="contactForm" onsubmit="handleContactSubmit(event)">
+      <div class="form-row">
+       <div class="form-group"><label for="contactFullName" id="labelContactFullName">Full Name *</label> <input type="text" id="contactFullName" required>
+       </div>
+       <div class="form-group"><label for="contactEmail" id="labelContactEmail">Email Address *</label> <input type="email" id="contactEmail" required>
+       </div>
+      </div>
+      <div class="form-row">
+       <div class="form-group"><label for="contactPhone" id="labelContactPhone">Phone Number *</label> <input type="tel" id="contactPhone" required>
+       </div>
+       <div class="form-group"><label for="contactCompany" id="labelContactCompany">Company Name (Optional)</label> <input type="text" id="contactCompany">
+       </div>
+      </div>
+      <div class="form-group"><label for="contactProduct" id="labelContactProduct">Product or Service Required *</label> <select id="contactProduct" required> <option value="" id="selectOption">-- Select a product --</option> <option value="Processed &amp; Frozen Meats" id="optionMeats">Processed &amp; Frozen Meats</option> <option value="Fresh &amp; Frozen Fish" id="optionFish">Fresh &amp; Frozen Fish</option> <option value="Industrial Cleaning Products" id="optionCleaning">Industrial Cleaning Products</option> <option value="Fresh Fruits &amp; Vegetables" id="optionProduce">Fresh Fruits &amp; Vegetables</option> <option value="Premium Olive Oil" id="optionOliveOil">Premium Olive Oil</option> <option value="Urea Fertilizer N46%" id="optionUrea">Urea Fertilizer N46%</option> <option value="Canned Products" id="optionCanned">Canned Products</option> <option value="Professional Knives" id="optionKnives">Professional Knives</option> <option value="Other" id="optionOther">Other</option> </select>
+      </div>
+      <div class="form-group"><label for="contactMessage" id="labelContactMessage">Message / Order Details *</label> <textarea id="contactMessage" required></textarea>
+      </div><button type="submit" class="submit-btn" id="contactSubmitBtn">Submit Request</button>
+     </form>
+    </div>
+   </div>
+  </section><!-- Inquiries Dashboard Section -->
+  <section id="inquiries" style="background: white;">
+   <div class="container"><!-- Admin Login Form -->
+    <div id="adminLoginForm" class="inquiries-dashboard">
+     <div style="max-width: 500px; margin: 0 auto; text-align: center;">
+      <div style="font-size: 64px; margin-bottom: 24px;">
+       🔒
+      </div>
+      <h2 id="adminLoginTitle" style="margin-bottom: 16px;">Admin Access</h2>
+      <p id="adminLoginSubtitle" style="color: #64748b; margin-bottom: 32px;">Enter password to view inquiries dashboard</p>
+      <form onsubmit="handleAdminLogin(event)" style="text-align: left;">
+       <div class="form-group"><label for="adminPassword" id="adminPasswordLabel">Password</label> <input type="password" id="adminPassword" class="form-group input" style="width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 6px; font-size: 15px; font-family: inherit;" required>
+       </div>
+       <div id="loginErrorMessage" style="color: #dc2626; margin-bottom: 16px; display: none; text-align: center; font-weight: 500;"></div><button type="submit" class="submit-btn" id="adminLoginBtn">Login</button>
+      </form>
+     </div>
+    </div><!-- Inquiries Dashboard (Hidden until login) -->
+    <div id="inquiriesDashboardContent" class="inquiries-dashboard" style="display: none;">
+     <div class="dashboard-header">
+      <div>
+       <h2 id="inquiriesTitle">Customer Inquiries</h2>
+       <p id="inquiriesSubtitle" style="color: #64748b; margin: 8px 0 0 0;">View and manage all customer contact requests</p>
+      </div>
+      <div style="display: flex; gap: 12px;"><button class="refresh-btn" onclick="refreshInquiries()"> <span>🔄</span> <span id="refreshBtnText">Refresh</span> </button> <button class="refresh-btn" onclick="handleAdminLogout()" style="background: #dc2626;"> <span>🔓</span> <span id="logoutBtnText">Logout</span> </button>
+      </div>
+     </div>
+     <div class="dashboard-stats">
+      <div class="stat-card">
+       <div class="stat-number" id="totalInquiriesCount">
+        0
+       </div>
+       <div class="stat-label" id="totalInquiriesLabel">
+        Total Inquiries
+       </div>
+      </div>
+      <div class="stat-card">
+       <div class="stat-number" id="newInquiriesCount">
+        0
+       </div>
+       <div class="stat-label" id="newInquiriesLabel">
+        New Requests
+       </div>
+      </div>
+     </div>
+     <div id="inquiriesTableContainer">
+      <div class="empty-inquiries">
+       <div class="empty-inquiries-icon">
+        📬
+       </div>
+       <h3 id="noInquiriesTitle">No Inquiries Yet</h3>
+       <p id="noInquiriesText">Customer inquiries will appear here when they submit the contact form</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <footer>
+   <div class="container">
+    <div class="footer-content">
+     <div class="footer-section">
+      <h3 id="footerAbout">About Good Will</h3>
+      <p id="footerAboutText">Internationally accredited export business specializing in premium quality products for global markets.</p>
+     </div>
+     <div class="footer-section">
+      <h3 id="footerContact">Contact Info</h3>
+      <p id="footerEmail">Email: goodwillxport.co66@gmail.com</p>
+      <p id="footerPhone">Phone: Mr Mohamed Elsmak (01286129235)</p>
+      <p id="footerPhone2">Mr Mahmoud Samy (01010822762)</p>
+      <p id="footerLocation">Location: 215 Port Said St, Sidi Gabir, Alexandria, Egypt</p>
+     </div>
+     <div class="footer-section">
+      <h3 id="footerQuick">Quick Links</h3><a onclick="scrollToSection('products')" id="footerProducts">Products</a> <a onclick="scrollToSection('about')" id="footerAboutLink">About Us</a> <a onclick="scrollToSection('contact')" id="footerContactLink">Contact Us</a>
+     </div>
+    </div>
+    <div class="footer-bottom">
+     <p id="footerCopyright">© 2024 Good Will Export. All rights reserved. | Founded by Mohamed Elsmak &amp; Mahmoud Samy</p>
+    </div>
+   </div>
+  </footer>
+  <script>
+    const defaultConfig = {
+      company_name: "Good Will",
+      tagline_en: "Your Global Export Partner",
+      tagline_ar: "شر����ك العالمي في التصدير",
+      hero_title_en: "Excellence in Global Export",
+      hero_title_ar: "التميز في التصدير العالمي",
+      background_color: "#f8f9fa",
+      primary_color: "#1e3a8a",
+      accent_color: "#10b981",
+      gold_color: "#d4af37",
+      text_color: "#334155",
+      font_family: "Segoe UI",
+      font_size: 16
+    };
+
+    let currentLanguage = 'en';
+    let config = { ...defaultConfig };
+    let allInquiries = [];
+
+    const ADMIN_PASSWORD = "Ms123456@";
+    let isAdminLoggedIn = false;
+
+    const translations = {
+      en: {
+        navHome: "Home",
+        navProducts: "Products",
+        navAbout: "About Us",
+        navProcess: "Process",
+        navContact: "Contact Us",
+        navInquiries: "Admin",
+        contactButtonText: "Contact Us",
+        adminLoginTitle: "Admin Access",
+        adminLoginSubtitle: "Enter password to view inquiries dashboard",
+        adminPasswordLabel: "Password",
+        adminLoginBtn: "Login",
+        logoutBtnText: "Logout",
+        loginErrorMessage: "Incorrect password. Please try again.",
+        langButton: "العربية",
+        heroTitle: "Excellence in Global Export",
+        heroDescription: "Internationally accredited export business delivering premium quality processed meats, fish, cleaning products, and fresh produce worldwide.",
+        heroCtaPrimary: "Contact Us",
+        heroCtaSecondary: "Learn More",
+        productsTitle: "Our Export Products",
+        productsSubtitle: "Premium quality products delivered globally with full compliance and certification",
+        product1Title: "Processed & Frozen Meats",
+        product1Desc: "High-quality processed and frozen meat products meeting international food safety standards.",
+        product2Title: "Fresh & Frozen Fish",
+        product2Desc: "Premium seafood products sourced sustainably and processed with cutting-edge technology.",
+        product3Title: "Industrial Cleaning Products",
+        product3Desc: "Professional-grade cleaning solutions for industrial and commercial applications.",
+        product4Title: "Fresh Fruits & Vegetables",
+        product4Desc: "Farm-fresh produce carefully selected and packed for optimal quality during transit.",
+        product5Title: "Premium Olive Oil",
+        product5Desc: "Extra virgin olive oil from the finest Mediterranean groves, cold-pressed for superior quality and flavor.",
+        product6Title: "Urea Fertilizer N46%",
+        product6Desc: "High-purity urea fertilizer with 46% nitrogen content, ideal for agricultural applications and crop nutrition.",
+        product7Title: "Canned Products",
+        product7Desc: "Premium canned vegetables, fruits, and preserves. Long shelf-life products perfect for international distribution.",
+        product8Title: "Professional Knives",
+        product8Desc: "High-quality professional kitchen and industrial knives. Durable stainless steel construction for commercial use.",
+        contactTitle: "Contact Us",
+        contactSubtitle: "Send us your inquiry and we'll get back to you shortly",
+        labelContactFullName: "Full Name *",
+        labelContactEmail: "Email Address *",
+        labelContactPhone: "Phone Number *",
+        labelContactCompany: "Company Name (Optional)",
+        labelContactProduct: "Product or Service Required *",
+        labelContactMessage: "Message / Order Details *",
+        contactSubmitBtn: "Submit Request",
+        selectOption: "-- Select a product --",
+        optionMeats: "Processed & Frozen Meats",
+        optionFish: "Fresh & Frozen Fish",
+        optionCleaning: "Industrial Cleaning Products",
+        optionProduce: "Fresh Fruits & Vegetables",
+        optionOliveOil: "Premium Olive Oil",
+        optionUrea: "Urea Fertilizer N46%",
+        optionCanned: "Canned Products",
+        optionKnives: "Professional Knives",
+        optionOther: "Other",
+        aboutTitle: "About Good Will",
+        aboutText1: "Founded by Mohamed Elsmak and Mahmoud Samy, Good Will is an internationally accredited export business committed to delivering excellence in global trade. We specialize in exporting premium quality products to markets worldwide.",
+        aboutText2: "Our mission is to bridge global markets with reliable, high-quality products while maintaining the highest standards of compliance, sustainability, and customer service.",
+        cert1: "ISO Certified",
+        cert2: "Export Licensed",
+        cert3: "Quality Assured",
+        processTitle: "Our Export Process",
+        processSubtitle: "Seamless supply chain management from source to delivery",
+        step1Title: "Source",
+        step1Desc: "Carefully select premium suppliers and verify quality standards.",
+        step2Title: "Process",
+        step2Desc: "Advanced processing and packaging with strict quality control.",
+        step3Title: "Certify",
+        step3Desc: "Complete documentation and international compliance verification.",
+        step4Title: "Ship",
+        step4Desc: "Efficient logistics and on-time delivery to global destinations.",
+        inquiriesTitle: "Customer Inquiries",
+        inquiriesSubtitle: "View and manage all customer contact requests",
+        refreshBtnText: "Refresh",
+        totalInquiriesLabel: "Total Inquiries",
+        newInquiriesLabel: "New Requests",
+        noInquiriesTitle: "No Inquiries Yet",
+        noInquiriesText: "Customer inquiries will appear here when they submit the contact form",
+        footerAbout: "About Good Will",
+        footerAboutText: "Internationally accredited export business specializing in premium quality products for global markets.",
+        footerContact: "Contact Info",
+        footerEmail: "Email: goodwillxport.co66@gmail.com",
+        footerPhone: "Phone: Mr Mohamed Elsmak (01286129235)",
+        footerPhone2: "Mr Mahmoud Samy (01010822762)",
+        footerLocation: "Location: 215 Port Said St, Sidi Gabir, Alexandria, Egypt",
+        footerQuick: "Quick Links",
+        footerProducts: "Products",
+        footerAboutLink: "About Us",
+        footerContactLink: "Contact Us",
+        footerCopyright: "© 2024 Good Will Export. All rights reserved. | Founded by Mohamed Elsmak & Mahmoud Samy",
+        successMessage: "Thank you! Your request has been received. We will contact you shortly.",
+        errorMessage: "An error occurred while sending your request. Please try again."
+      },
+      ar: {
+        navHome: "الرئيسية",
+        navProducts: "الم��تجات",
+        navAbout: "من نحن",
+        navProcess: "العملية",
+        navContact: "اتصل بنا",
+        navInquiries: "المسؤول",
+        contactButtonText: "اتصل بنا",
+        adminLoginTitle: "وصول المسؤول",
+        adminLoginSubtitle: "أدخل كلمة المرور لعرض لوحة الاستفسارات",
+        adminPasswordLabel: "كلمة المرور",
+        adminLoginBtn: "تسجيل الدخول",
+        logoutBtnText: "تسجيل الخروج",
+        loginErrorMessage: "كلمة مرور خاطئة. يرجى المحاولة مرة ��خرى.",
+        langButton: "English",
+        heroTitle: "التميز في التصدير العالمي",
+        heroDescription: "شركة تصدير معتمدة دولياً تقدم منتجات عالية الجودة من اللحوم المصنعة والأسماك ومنتجات التنظيف والمنتجات الطازجة في جميع أنحاء العالم.",
+        heroCtaPrimary: "اتصل بنا",
+        heroCtaSecondary: "اعرف المزيد",
+        productsTitle: "منتجاتنا للتصدير",
+        productsSubtitle: "منتجات ممتازة يتم تسليمها عالمياً مع الامتثال الكامل والشهادات",
+        product1Title: "اللحوم المصنعة والمجمدة",
+        product1Desc: "منتجات لحوم مصنعة ومجمدة عالية الجودة تلبي معايير سلامة الأغذية الدولية.",
+        product2Title: "الأسماك الطازجة والمجمدة",
+        product2Desc: "منتجات مأكولات بحرية متميزة يتم الحصول عليها بشكل مستدام ومعالجتها بتكنولوجيا متطورة.",
+        product3Title: "منتجات التنظيف الصناعية",
+        product3Desc: "حلول تنظيف احترافية للتطبيقات الصناعية والتجارية.",
+        product4Title: "الفواكه والخضروات الطازجة",
+        product4Desc: "منتجات طازجة من المزرعة يتم اخ��يارها وتعبئتها بعناية لضمان الجودة ��لم��لى أثناء النقل.",
+        product5Title: "زيت الزيتون الفاخر",
+        product5Desc: "زيت زيتون بكر ممتاز من أجود بساتين البحر الأبيض المتوسط، معصور على البارد لجودة ونكهة فائقة.",
+        product6Title: "سماد اليوريا N46%",
+        product6Desc: "سماد يوريا عالي النقاء يحتوي على 46% نيتروجين، مثالي للتطبيقات الزراعية وتغذية المحاصيل.",
+        product7Title: "المعلبات",
+        product7Desc: "معلبات الخضار والفواكه والمخللات الفاخرة. منتجات طويلة الأمد مثالية للتوزيع الدولي.",
+        product8Title: "السكاكين الاحترافية",
+        product8Desc: "سكاكين مطبخ وصناعية احترافية عالية الجودة. مصنوع�� من الفو��اذ المقاوم للصدأ للا��تخدا�� التجاري.",
+        contactTitle: "اتصل بنا",
+        contactSubtitle: "أرسل استفسارك وسنتواصل معك قريباً",
+        labelContactFullName: "الاسم الكامل *",
+        labelContactEmail: "البريد الإلكتروني *",
+        labelContactPhone: "رقم الهاتف *",
+        labelContactCompany: "اسم الشركة (اختياري)",
+        labelContactProduct: "المنتج أو الخدمة المطلوبة *",
+        labelContactMessage: "الرسالة / تفاصيل الطلب *",
+        contactSubmitBtn: "إرسال الطلب",
+        selectOption: "-- اختر م��تج --",
+        optionMeats: "اللحوم المصنعة والمجمدة",
+        optionFish: "الأسماك الطازجة والمجمدة",
+        optionCleaning: "منتجات التنظيف الصناعية",
+        optionProduce: "الفواكه والخضروات الطازجة",
+        optionOliveOil: "زيت الزيتون الفاخر",
+        optionUrea: "سماد اليوريا N46%",
+        optionCanned: "المعلبات",
+        optionKnives: "السكاكين الاحترافية",
+        optionOther: "أخرى",
+        aboutTitle: "عن جود ويل",
+        aboutText1: "تأسست على يد محمد الصماك ومحمود سامي، جود ويل هي شركة تصدير معتمدة دولياً ملتزمة بتقديم التميز في التجارة العالمية. نحن متخصصون في تصدير منتجات عالية الجودة إلى الأسواق في جميع أنحاء العالم.",
+        aboutText2: "مهمتنا هي ربط الأسواق العالمية بمنتجات موثوقة وعالية الجودة مع الحفاظ على أعلى معايير الامتثال والاستد��مة وخدمة العملاء.",
+        cert1: "معتمد ISO",
+        cert2: "مرخص للتصدير",
+        cert3: "مضمون ا��جودة",
+        processTitle: "عملية التصدير لدينا",
+        processSubtitle: "إدارة سلسلة التوريد السلسة من المصدر إلى التسليم",
+        step1Title: "المصدر",
+        step1Desc: "اختيا�� الموردين المتميزين بعناية والتحقق من معايير الجودة.",
+        step2Title: "المعالجة",
+        step2Desc: "معالجة وتعبئة متقدمة مع مراقبة صارمة للجودة.",
+        step3Title: "الشهادة",
+        step3Desc: "التوثيق الكامل والتحقق من الامتثال الدولي.",
+        step4Title: "الشحن",
+        step4Desc: "لوجستيات فعالة وتسليم في الوقت المحدد إلى وجهات عالمية.",
+        inquiriesTitle: "استفسارا�� العملاء",
+        inquiriesSubtitle: "عرض وإدارة جميع طلبات الاتصال من العملا��",
+        refreshBtnText: "تحديث",
+        totalInquiriesLabel: "إجمالي الاستفسارات",
+        newInquiriesLabel: "الطلبات الجدي��ة",
+        noInquiriesTitle: "لا توجد استفسارات بعد",
+        noInquiriesText: "ست��هر استفسارات العملاء هنا عندما يقومون بإرسال نموذج الاتصال",
+        footerAbout: "عن جود ويل",
+        footerAboutText: "شركة تصدير معتمدة دولياً متخصصة في منتجات عالية الجودة للأسواق العالمية.",
+        footerContact: "معلومات الاتصال",
+        footerEmail: "البريد الإلكتروني: goodwillxport.co66@gmail.com",
+        footerPhone: "الهاتف: السيد محمد الصماك (01286129235)",
+        footerPhone2: "السيد محمود سامي (01010822762)",
+        footerLocation: "الموقع: 215 شارع بورسعيد، سيدي جابر، الإسكندرية، مصر",
+        footerQuick: "روابط سريعة",
+        footerProducts: "المنتجات",
+        footerAboutLink: "من نحن",
+        footerContactLink: "اتصل بنا",
+        footerCopyright: "© 2024 جود ويل للتصدير. جميع ال����قوق محفوظة. | تأسست على يد محمد الصماك ومحمود سامي",
+        successMessage: "شكراً لك! تم استلام طلبك. سنتواصل معك قريباً.",
+        errorMessage: "حدث خطأ أثناء إرسال طلبك. يرجى المحاولة مرة أخرى."
+      }
+    };
+
+    function scrollToSection(sectionId) {
+      const element = document.getElementById(sectionId);
+      const navHeight = 80;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
+
+    function toggleLanguage() {
+      currentLanguage = currentLanguage === 'en' ? 'ar' : 'en';
+      document.documentElement.setAttribute('dir', currentLanguage === 'ar' ? 'rtl' : 'ltr');
+      updateLanguage();
+      renderInquiriesTable();
+    }
+
+    function updateLanguage() {
+      const t = translations[currentLanguage];
+      Object.keys(t).forEach(key => {
+        const element = document.getElementById(key);
+        if (element) {
+          if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+            element.placeholder = t[key];
+          } else {
+            element.textContent = t[key];
+          }
+        }
+      });
+
+      const heroTitle = currentLanguage === 'en' 
+        ? (config.hero_title_en || defaultConfig.hero_title_en)
+        : (config.hero_title_ar || defaultConfig.hero_title_ar);
+      document.getElementById('heroTitle').textContent = heroTitle;
+
+      const tagline = currentLanguage === 'en'
+        ? (config.tagline_en || defaultConfig.tagline_en)
+        : (config.tagline_ar || defaultConfig.tagline_ar);
+      document.getElementById('companyTagline').textContent = tagline;
+    }
+
+    async function handleContactSubmit(event) {
+      event.preventDefault();
+      
+      const submitBtn = document.getElementById('contactSubmitBtn');
+      const loadingOverlay = document.getElementById('loadingOverlay');
+      const formMessage = document.getElementById('contactFormMessage');
+      
+      submitBtn.disabled = true;
+      loadingOverlay.style.display = 'flex';
+      formMessage.style.display = 'none';
+
+      const inquiryId = 'INQ' + Date.now();
+
+      const inquiryData = {
+        inquiry_id: inquiryId,
+        full_name: document.getElementById('contactFullName').value,
+        email: document.getElementById('contactEmail').value,
+        phone: document.getElementById('contactPhone').value,
+        company_name: document.getElementById('contactCompany').value || 'N/A',
+        product_service: document.getElementById('contactProduct').value,
+        message: document.getElementById('contactMessage').value,
+        timestamp: new Date().toISOString(),
+        language: currentLanguage,
+        status: 'New'
+      };
+
+      try {
+        if (window.dataSdk) {
+          const result = await window.dataSdk.create(inquiryData);
+
+          loadingOverlay.style.display = 'none';
+          submitBtn.disabled = false;
+
+          if (result.isOk) {
+            formMessage.className = 'form-message success';
+            formMessage.textContent = translations[currentLanguage].successMessage;
+            formMessage.style.display = 'block';
+            document.getElementById('contactForm').reset();
+            
+            setTimeout(() => {
+              formMessage.style.display = 'none';
+            }, 5000);
+          } else {
+            formMessage.className = 'form-message error';
+            formMessage.textContent = translations[currentLanguage].errorMessage;
+            formMessage.style.display = 'block';
+          }
+        } else {
+          loadingOverlay.style.display = 'none';
+          submitBtn.disabled = false;
+          
+          formMessage.className = 'form-message success';
+          formMessage.textContent = translations[currentLanguage].successMessage;
+          formMessage.style.display = 'block';
+          document.getElementById('contactForm').reset();
+          
+          setTimeout(() => {
+            formMessage.style.display = 'none';
+          }, 5000);
+        }
+      } catch (error) {
+        loadingOverlay.style.display = 'none';
+        submitBtn.disabled = false;
+        
+        formMessage.className = 'form-message error';
+        formMessage.textContent = translations[currentLanguage].errorMessage;
+        formMessage.style.display = 'block';
+      }
+    }
+
+    function renderInquiriesTable() {
+      const container = document.getElementById('inquiriesTableContainer');
+      
+      if (allInquiries.length === 0) {
+        const emptyTitle = currentLanguage === 'en' ? 'No Inquiries Yet' : 'لا توجد استفسارات بعد';
+        const emptyText = currentLanguage === 'en' 
+          ? 'Customer inquiries will appear here when they submit the contact form'
+          : 'ستظهر استفسارا�� ��لعملاء هنا عندما يقومون بإرسال نموذج الاتصال';
+        
+        container.innerHTML = `
+          <div class="empty-inquiries">
+            <div class="empty-inquiries-icon">📬</div>
+            <h3>${emptyTitle}</h3>
+            <p>${emptyText}</p>
+          </div>
+        `;
+      } else {
+        const headerTexts = currentLanguage === 'en' 
+          ? { inquiryId: 'Inquiry ID', name: 'Name', email: 'Email', phone: 'Phone', company: 'Company', product: 'Product', date: 'Date', status: 'Status' }
+          : { inquiryId: 'رقم الاستفسار', name: 'الاسم', email: 'البريد', phone: 'الهاتف', company: 'الشركة', product: 'المنتج', date: 'التاريخ', status: 'الحالة' };
+
+        let tableHTML = `
+          <table class="inquiries-table">
+            <thead>
+              <tr>
+                <th>${headerTexts.inquiryId}</th>
+                <th>${headerTexts.name}</th>
+                <th>${headerTexts.email}</th>
+                <th>${headerTexts.phone}</th>
+                <th>${headerTexts.company}</th>
+                <th>${headerTexts.product}</th>
+                <th>${headerTexts.date}</th>
+                <th>${headerTexts.status}</th>
+              </tr>
+            </thead>
+            <tbody>
+        `;
+
+        allInquiries.forEach(inquiry => {
+          const inquiryDate = new Date(inquiry.timestamp);
+          const formattedDate = inquiryDate.toLocaleDateString(currentLanguage === 'en' ? 'en-US' : 'ar-EG');
+          const statusText = currentLanguage === 'en' ? 'New' : 'جديد';
+
+          tableHTML += `
+            <tr>
+              <td class="inquiry-id-cell">${inquiry.inquiry_id}</td>
+              <td>${inquiry.full_name}</td>
+              <td>${inquiry.email}</td>
+              <td>${inquiry.phone}</td>
+              <td>${inquiry.company_name}</td>
+              <td>${inquiry.product_service}</td>
+              <td>${formattedDate}</td>
+              <td><span class="inquiry-status status-new">${statusText}</span></td>
+            </tr>
+          `;
+        });
+
+        tableHTML += `
+            </tbody>
+          </table>
+        `;
+
+        container.innerHTML = tableHTML;
+      }
+
+      updateDashboardStats();
+    }
+
+    function updateDashboardStats() {
+      const totalInquiries = allInquiries.length;
+      const newInquiries = allInquiries.filter(inquiry => inquiry.status === 'New').length;
+
+      document.getElementById('totalInquiriesCount').textContent = totalInquiries;
+      document.getElementById('newInquiriesCount').textContent = newInquiries;
+    }
+
+    function refreshInquiries() {
+      renderInquiriesTable();
+    }
+
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      
+      const passwordInput = document.getElementById('adminPassword');
+      const errorMessage = document.getElementById('loginErrorMessage');
+      const enteredPassword = passwordInput.value;
+      
+      if (enteredPassword === ADMIN_PASSWORD) {
+        isAdminLoggedIn = true;
+        document.getElementById('adminLoginForm').style.display = 'none';
+        document.getElementById('inquiriesDashboardContent').style.display = 'block';
+        passwordInput.value = '';
+        errorMessage.style.display = 'none';
+        renderInquiriesTable();
+      } else {
+        errorMessage.textContent = translations[currentLanguage].loginErrorMessage;
+        errorMessage.style.display = 'block';
+        passwordInput.value = '';
+      }
+    }
+
+    function handleAdminLogout() {
+      isAdminLoggedIn = false;
+      document.getElementById('adminLoginForm').style.display = 'block';
+      document.getElementById('inquiriesDashboardContent').style.display = 'none';
+      document.getElementById('adminPassword').value = '';
+      document.getElementById('loginErrorMessage').style.display = 'none';
+    }
+
+    const dataHandler = {
+      onDataChanged(data) {
+        allInquiries = [...data].sort((a, b) => {
+          const dateA = new Date(a.timestamp);
+          const dateB = new Date(b.timestamp);
+          return dateB - dateA;
+        });
+        renderInquiriesTable();
+      }
+    };
+
+    async function onConfigChange(newConfig) {
+      config = { ...defaultConfig, ...newConfig };
+      
+      const companyName = config.company_name || defaultConfig.company_name;
+      document.getElementById('companyName').textContent = companyName;
+      
+      const tagline = currentLanguage === 'en'
+        ? (config.tagline_en || defaultConfig.tagline_en)
+        : (config.tagline_ar || defaultConfig.tagline_ar);
+      document.getElementById('companyTagline').textContent = tagline;
+
+      const heroTitle = currentLanguage === 'en'
+        ? (config.hero_title_en || defaultConfig.hero_title_en)
+        : (config.hero_title_ar || defaultConfig.hero_title_ar);
+      document.getElementById('heroTitle').textContent = heroTitle;
+
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      document.body.style.background = backgroundColor;
+
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      document.querySelectorAll('.logo-text h1, .section-header h2, .product-card h3, .about-text h3, .step h3, .form-group label, .modal-header h2, .inquiries-dashboard h2, .inquiries-table th, .contact-form-container h2').forEach(el => {
+        el.style.color = primaryColor;
+      });
+      document.querySelectorAll('nav, footer, .submit-btn').forEach(el => {
+        el.style.background = primaryColor;
+      });
+      document.querySelectorAll('.lang-switch').forEach(el => {
+        el.style.background = primaryColor;
+      });
+
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+      document.querySelectorAll('.cert-badge, .contact-button, .refresh-btn').forEach(el => {
+        el.style.background = accentColor;
+      });
+
+      const goldColor = config.gold_color || defaultConfig.gold_color;
+      document.querySelectorAll('.btn-primary').forEach(el => {
+        el.style.background = goldColor;
+      });
+      document.querySelectorAll('.footer-section h3').forEach(el => {
+        el.style.color = goldColor;
+      });
+
+      const textColor = config.text_color || defaultConfig.text_color;
+      document.querySelectorAll('.nav-links a').forEach(el => {
+        el.style.color = textColor;
+      });
+
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = `${fontFamily}, Arial, sans-serif`;
+
+      const fontSize = config.font_size || defaultConfig.font_size;
+      document.body.style.fontSize = `${fontSize}px`;
+      document.querySelector('.hero-content h2').style.fontSize = `${fontSize * 3.5}px`;
+      document.querySelectorAll('.section-header h2').forEach(el => {
+        el.style.fontSize = `${fontSize * 2.625}px`;
+      });
+      document.querySelectorAll('.product-card h3').forEach(el => {
+        el.style.fontSize = `${fontSize * 1.375}px`;
+      });
+    }
+
+    async function init() {
+      if (window.dataSdk) {
+        const initResult = await window.dataSdk.init(dataHandler);
+        if (!initResult.isOk) {
+          console.error("Failed to initialize data SDK");
+        }
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () => config.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  config.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                }
+              },
+              {
+                get: () => config.primary_color || defaultConfig.primary_color,
+                set: (value) => {
+                  config.primary_color = value;
+                  window.elementSdk.setConfig({ primary_color: value });
+                }
+              },
+              {
+                get: () => config.text_color || defaultConfig.text_color,
+                set: (value) => {
+                  config.text_color = value;
+                  window.elementSdk.setConfig({ text_color: value });
+                }
+              },
+              {
+                get: () => config.accent_color || defaultConfig.accent_color,
+                set: (value) => {
+                  config.accent_color = value;
+                  window.elementSdk.setConfig({ accent_color: value });
+                }
+              },
+              {
+                get: () => config.gold_color || defaultConfig.gold_color,
+                set: (value) => {
+                  config.gold_color = value;
+                  window.elementSdk.setConfig({ gold_color: value });
+                }
+              }
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => config.font_family || defaultConfig.font_family,
+              set: (value) => {
+                config.font_family = value;
+                window.elementSdk.setConfig({ font_family: value });
+              }
+            },
+            fontSizeable: {
+              get: () => config.font_size || defaultConfig.font_size,
+              set: (value) => {
+                config.font_size = value;
+                window.elementSdk.setConfig({ font_size: value });
+              }
+            }
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ["company_name", config.company_name || defaultConfig.company_name],
+            ["tagline_en", config.tagline_en || defaultConfig.tagline_en],
+            ["tagline_ar", config.tagline_ar || defaultConfig.tagline_ar],
+            ["hero_title_en", config.hero_title_en || defaultConfig.hero_title_en],
+            ["hero_title_ar", config.hero_title_ar || defaultConfig.hero_title_ar]
+          ])
+        });
+      }
+    }
+
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a8befe5b006e15c',t:'MTc2NDg1Nzk0OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
